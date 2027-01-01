@@ -1,98 +1,65 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------------
+   Design tokens. Components use these names only, never raw hex values.
+   Warm paper, dark ink and one fire orange. Red appears in one place: form errors.
+--------------------------------------------------------------------------- */
+@theme inline {
+  /* The display font stops at 800; asking for 900 would smear the letters */
+  --font-weight-black: 800;
+  --font-weight-extrabold: 800;
+  --color-bg: var(--background);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--theme-primary);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-bricolage), system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-bricolage), "Arial Narrow", sans-serif;
+}
+
 @layer base {
-  :root,
-  [data-theme="cyberpunk"] {
-    --background: #06060c;
-    --foreground: #f8fafc;
-    --muted: #94a3b8;
-    --theme-primary: #00f5ff;
-    --theme-secondary: #ff007a;
-    --theme-accent: #8b5cf6;
-    --theme-glow: rgba(0, 245, 255, 0.4);
-    --theme-glow-strong: rgba(255, 0, 122, 0.75);
-    --theme-gradient: linear-gradient(135deg, #ffffff 0%, #67e8f9 35%, #ff007a 75%, #8b5cf6 100%);
-    --theme-btn-gradient: linear-gradient(135deg, #00d2ff 0%, #ff007a 55%, #8b5cf6 100%);
-    --theme-btn-shadow: 0 4px 25px rgba(255, 0, 122, 0.4);
-    --theme-border: rgba(0, 245, 255, 0.25);
-    --theme-border-hover: rgba(255, 0, 122, 0.6);
-    --theme-card-bg: rgba(12, 10, 22, 0.78);
-    --theme-selection: rgba(255, 0, 122, 0.4);
+  :root {
+    color-scheme: light;
+    --background: #f2ede4;
+    --foreground: #16141b;
+    --muted: #5d585d;
+    --fire: #ff4f2b;
+    /* Slightly deeper than --fire so large orange letters stay readable on paper */
+    --theme-primary: #e03e1a;
+    --btn-bg: var(--fire);
+    --btn-ink: #16141b;
+    --danger: #b91c1c;
+    --surface: #fbf8f2;
+    --raised: #e6dfd3;
+    --line: rgba(22, 20, 27, 0.2);
   }
 
-  [data-theme="emerald"] {
-    --background: #040805;
-    --foreground: #f0fdf4;
-    --muted: #94a3b8;
-    --theme-primary: #00ff9f;
-    --theme-secondary: #00d9f5;
-    --theme-accent: #10b981;
-    --theme-glow: rgba(0, 255, 159, 0.4);
-    --theme-glow-strong: rgba(0, 217, 245, 0.75);
-    --theme-gradient: linear-gradient(135deg, #ffffff 0%, #6ee7b7 35%, #00ff9f 75%, #00d9f5 100%);
-    --theme-btn-gradient: linear-gradient(135deg, #059669 0%, #00ff9f 50%, #00d9f5 100%);
-    --theme-btn-shadow: 0 4px 25px rgba(0, 255, 159, 0.4);
-    --theme-border: rgba(0, 255, 159, 0.25);
-    --theme-border-hover: rgba(0, 217, 245, 0.6);
-    --theme-card-bg: rgba(6, 16, 11, 0.78);
-    --theme-selection: rgba(0, 255, 159, 0.35);
+  /* A deeper paper, so neighbouring sections can be told apart */
+  .sand {
+    --background: #e8e0d3;
+    --raised: #e6dfd3;
+    background-color: var(--background);
   }
 
-  [data-theme="violet"] {
-    --background: #080412;
-    --foreground: #faf5ff;
-    --muted: #a1a1aa;
-    --theme-primary: #a855f7;
-    --theme-secondary: #ec4899;
-    --theme-accent: #f43f5e;
-    --theme-glow: rgba(168, 85, 247, 0.4);
-    --theme-glow-strong: rgba(236, 72, 153, 0.75);
-    --theme-gradient: linear-gradient(135deg, #ffffff 0%, #d8b4fe 35%, #a855f7 75%, #f43f5e 100%);
-    --theme-btn-gradient: linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #ec4899 100%);
-    --theme-btn-shadow: 0 4px 25px rgba(168, 85, 247, 0.4);
-    --theme-border: rgba(168, 85, 247, 0.25);
-    --theme-border-hover: rgba(236, 72, 153, 0.6);
-    --theme-card-bg: rgba(14, 8, 26, 0.78);
-    --theme-selection: rgba(168, 85, 247, 0.4);
+  /* Storm: the dark opening of the page */
+  .storm {
+    color-scheme: dark;
+    --background: #16141b;
+    --foreground: #f2ede4;
+    --muted: #b3adaa;
+    --theme-primary: var(--fire);
+    --surface: #201d27;
+    --raised: #2a2632;
+    --line: rgba(242, 237, 228, 0.24);
+    background-color: var(--background);
+    color: var(--foreground);
   }
 
-  [data-theme="amber"] {
-    --background: #0a0705;
-    --foreground: #fffbeb;
-    --muted: #a8a29e;
-    --theme-primary: #f59e0b;
-    --theme-secondary: #fbbf24;
-    --theme-accent: #ef4444;
-    --theme-glow: rgba(245, 158, 11, 0.4);
-    --theme-glow-strong: rgba(251, 191, 36, 0.75);
-    --theme-gradient: linear-gradient(135deg, #ffffff 0%, #fde68a 35%, #f59e0b 75%, #ef4444 100%);
-    --theme-btn-gradient: linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #dc2626 100%);
-    --theme-btn-shadow: 0 4px 25px rgba(245, 158, 11, 0.4);
-    --theme-border: rgba(245, 158, 11, 0.25);
-    --theme-border-hover: rgba(251, 191, 36, 0.6);
-    --theme-card-bg: rgba(20, 12, 8, 0.78);
-    --theme-selection: rgba(245, 158, 11, 0.35);
-  }
-
-  [data-theme="blue"] {
-    --background: #080c16;
-    --foreground: #f1f5f9;
-    --muted: #94a3b8;
-    --theme-primary: #3b82f6;
-    --theme-secondary: #38bdf8;
-    --theme-accent: #6366f1;
-    --theme-glow: rgba(59, 130, 246, 0.35);
-    --theme-glow-strong: rgba(56, 189, 248, 0.7);
-    --theme-gradient: linear-gradient(135deg, #ffffff 0%, #93c5fd 40%, #3b82f6 80%, #6366f1 100%);
-    --theme-btn-gradient: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #4f46e5 100%);
-    --theme-btn-shadow: 0 4px 20px rgba(37, 99, 235, 0.35);
-    --theme-border: rgba(59, 130, 246, 0.25);
-    --theme-border-hover: rgba(56, 189, 248, 0.55);
-    --theme-card-bg: rgba(11, 18, 32, 0.72);
-    --theme-selection: rgba(59, 130, 246, 0.35);
-  }
-
-  * {
+  html {
     scroll-behavior: smooth;
   }
 
@@ -100,210 +67,296 @@
     background-color: var(--background);
     color: var(--foreground);
     overflow-x: hidden;
-    font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 3px;
   }
 
   ::selection {
-    background-color: var(--theme-selection);
-    color: #ffffff;
+    background-color: var(--theme-primary);
+    color: var(--background);
+  }
+
+  * {
+    scrollbar-color: var(--line) var(--background);
   }
 }
 
-/* --- Hide Next.js Dev Tools Indicator Overlay --- */
-nextjs-portal,
-[data-nextjs-dev-tools-indicator],
-[data-nextjs-toast],
-#nextjs-dev-tools,
-.next-dev-tools-indicator {
-  display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-
-/* --- Professional Sleek Custom Scrollbar (Theme Aware) --- */
-::-webkit-scrollbar {
-  width: 7px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--background);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--theme-btn-gradient);
-  border-radius: 4px;
-  box-shadow: 0 0 8px var(--theme-glow);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  filter: brightness(1.2);
-}
-
-/* --- Glassmorphism & Modern Card Styles --- */
-.glass {
-  background: var(--theme-card-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--theme-border);
-}
-
-.glass-dropdown {
-  background: var(--theme-card-bg);
-}
-
-.glass-card {
-  background: var(--theme-card-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--theme-border);
-  box-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.4);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.glass-card:hover {
-  border-color: var(--theme-border-hover);
-  box-shadow: 0 12px 35px 0 rgba(0, 0, 0, 0.5), 0 0 25px var(--theme-glow);
-  transform: translateY(-2px);
-}
-
-.glass-input {
-  background: var(--theme-card-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--theme-border);
-  color: #f1f5f9;
-  transition: all 0.2s ease-in-out;
-}
-
-.glass-input:focus {
-  outline: none;
-  border-color: var(--theme-primary);
-  box-shadow: 0 0 0 2px var(--theme-glow), 0 0 15px var(--theme-glow);
-}
-
-/* --- Professional Typography Gradients (Dynamic Theme Aware) --- */
-.thunder-title-gradient,
-.theme-gradient-text {
-  background: var(--theme-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-theme-primary {
-  color: var(--theme-primary);
-}
-
-.text-theme-secondary {
-  color: var(--theme-secondary);
-}
-
-/* --- Animated Electric Neon Border Beam --- */
-@keyframes border-beam {
-  0% {
-    offset-distance: 0%;
+/* ---------------------------------------------------------------------------
+   Forged shapes. Chamfered corners echo the hammer head. Browsers without
+   corner-shape show small rounded corners instead.
+--------------------------------------------------------------------------- */
+@layer components {
+  .font-display {
+    font-stretch: 75%;
+    letter-spacing: -0.01em;
   }
-  100% {
-    offset-distance: 100%;
+
+  .font-serif {
+    font-weight: 300;
+  }
+
+  /* The footer's curved top grows as it scrolls in */
+  @supports (animation-timeline: view()) {
+    .footer-swell {
+      transform-origin: 50% 0;
+      animation: swell linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 220%;
+    }
+  }
+
+  /* A 16:9 picture that covers its container, kept at 81% / 30% like PHOTO in useHeroScene.ts */
+  .hero-frame {
+    --w: max(100cqw, 100cqh * 16 / 9);
+    position: absolute;
+    width: var(--w);
+    aspect-ratio: 16 / 9;
+    left: calc((100cqw - var(--w)) * 0.81);
+    top: calc((100cqh - var(--w) * 9 / 16) * 0.3);
+  }
+
+  /* Buttons, chips and fields */
+  .bevel {
+    border-radius: 10px;
+  }
+
+  /* Forged edge: a dark frame with fire running through two corners */
+  .plate {
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background:
+      linear-gradient(var(--surface), var(--surface)) padding-box,
+      linear-gradient(135deg, var(--fire) 0 9%, var(--foreground) 24% 76%, var(--fire) 91% 100%) border-box;
+  }
+
+  @supports (corner-shape: bevel) {
+    .plate {
+      border-radius: 22px;
+      corner-shape: bevel;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1.5px solid transparent;
+    transition: background-color 0.18s, border-color 0.18s, color 0.18s, filter 0.18s;
+  }
+
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+  }
+
+  .btn-primary:hover {
+    background: color-mix(in oklab, var(--btn-bg), white 18%);
+  }
+
+  .btn-quiet {
+    border-color: var(--foreground);
+    color: var(--foreground);
+  }
+
+  .btn-quiet:hover {
+    background: var(--foreground);
+    color: var(--background);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    color: var(--muted);
+    background: var(--raised);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem;
+    font-size: 1rem;
+    color: var(--foreground);
+    background: var(--background);
+    border: 1.5px solid color-mix(in oklab, var(--foreground) 45%, transparent);
+    transition: border-color 0.18s;
+  }
+
+  .field::placeholder {
+    color: color-mix(in oklab, var(--muted), var(--background) 25%);
+  }
+
+  .field:hover {
+    border-color: var(--foreground);
+  }
+
+  .field:focus {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 0;
+    border-color: transparent;
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: #f87171;
+  }
+
+  /* Faint construction lines behind every section */
+  .blueprint {
+    --grid: color-mix(in oklab, var(--foreground) 7%, transparent);
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 240px 240px;
+    background-position: 50% 0;
+  }
+
+  /* Sections slide up over the one before them */
+  .stack-edge {
+    overflow: clip;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -18px 50px rgba(22, 20, 27, 0.22);
+  }
+
+  @supports (corner-shape: bevel) {
+    .stack-edge {
+      border-radius: clamp(24px, 4vw, 56px) clamp(24px, 4vw, 56px) 0 0;
+      corner-shape: bevel;
+    }
+  }
+
+  /* Line under the navbar that grows as the page is read */
+  .scroll-progress {
+    transform: scaleX(0);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  /* Plays once when the page opens */
+  .hero-rise {
+    animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .marquee {
+    animation: marquee 38s linear infinite;
+  }
+
+  .marquee-reverse {
+    animation: marquee 46s linear infinite reverse;
+  }
+
+  /* Project popup rises into place over a dimmed page */
+  .project-dialog {
+    animation: dialog-rise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .project-dialog::backdrop {
+    background: rgba(22, 20, 27, 0.7);
+  }
+
+  .rune-ring {
+    transform-origin: 300px 300px;
+    animation: rune-turn 160s linear infinite;
   }
 }
 
-@keyframes electric-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
+/* Content comes up from below, tied to the scroll. Browsers without scroll
+   timelines simply show it in place. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 17rem;
+    }
   }
 }
 
-@keyframes spin-slow {
+@keyframes swell {
   from {
-    transform: rotate(0deg);
+    transform: translateY(45%) scaleX(0.7);
   }
+}
+
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(7rem) scale(0.96);
+  }
+}
+
+@keyframes dialog-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes rune-turn {
   to {
     transform: rotate(360deg);
   }
 }
 
-.animate-spin-slow {
-  animation: spin-slow 12s linear infinite;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-/* Electric Border Beam Container Utility */
-.border-beam-card {
-  position: relative;
-  overflow: hidden;
-}
+  .stack-panel {
+    position: relative !important;
+    top: 0 !important;
+  }
 
-.border-beam-card::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: var(--theme-btn-gradient);
-  background-size: 200% 200%;
-  animation: electric-flow 3s ease infinite;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.border-beam-card:hover::before {
-  opacity: 1;
-}
-
-/* Professional Primary Action Button (Theme Aware) */
-.electric-btn,
-.theme-btn {
-  position: relative;
-  background: var(--theme-btn-gradient) !important;
-  color: #ffffff !important;
-  font-weight: 700;
-  overflow: hidden;
-  box-shadow: var(--theme-btn-shadow) !important;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.electric-btn:hover,
-.theme-btn:hover {
-  filter: brightness(1.1);
-  box-shadow: 0 6px 28px var(--theme-glow), 0 0 35px var(--theme-glow) !important;
-  transform: translateY(-1px) scale(1.015);
-}
-
-.electric-btn::after,
-.theme-btn::after {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, transparent 60%);
-  opacity: 0;
-  transform: scale(0.5);
-  transition: opacity 0.3s, transform 0.5s;
-  pointer-events: none;
-}
-
-.electric-btn:hover::after,
-.theme-btn:hover::after {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* Grid Background with subtle electric nodes */
-.bg-electric-grid {
-  background-size: 44px 44px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

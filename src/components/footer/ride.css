@@ -1,0 +1,61 @@
+/* Motion for the cycling card. One strip is 1200 units wide and drawn twice. */
+.ride-scene {
+  animation: ride-pan 22s linear infinite;
+}
+
+.ride-clouds {
+  animation: ride-pan 90s linear infinite;
+}
+
+.ride-road {
+  animation: ride-pan 9s linear infinite;
+}
+
+.ride-wheel {
+  animation: ride-turn 1.5s linear infinite;
+}
+
+.ride-crank,
+.ride-thigh,
+.ride-shin {
+  animation: 1.2s linear infinite;
+}
+
+.ride-crank {
+  animation-name: ride-turn;
+}
+
+.ride-thigh {
+  animation-name: ride-thigh;
+}
+
+.ride-shin {
+  animation-name: ride-shin;
+}
+
+.ride-far-leg .ride-thigh,
+.ride-far-leg .ride-shin {
+  animation-delay: -0.6s;
+}
+
+.ride-body {
+  animation: ride-bob 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes ride-pan {
+  to {
+    transform: translateX(-1200px);
+  }
+}
+
+@keyframes ride-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ride-bob {
+  to {
+    transform: translateY(1.5px);
+  }
+}

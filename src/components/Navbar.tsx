@@ -1,299 +1,126 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Menu,
-  X,
-  ArrowRight,
-  Code2,
-  User,
-  FolderGit2,
-  Mail,
-  Download,
-  ExternalLink,
-  Zap,
-} from "lucide-react";
-import { cn } from "@/lib/utils";
-import { PERSONAL_INFO } from "@/data/portfolioData";
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
-import ThemeSwitcher from "@/components/ThemeSwitcher";
+import { cn } from "@/lib/utils";
 
-interface NavItem {
-  name: string;
-  href: string;
-  icon: React.ComponentType<{ className?: string }>;
-}
-
-const NAV_ITEMS: NavItem[] = [
-  { name: "Home", href: "#hero", icon: Code2 },
-  { name: "About", href: "#about", icon: User },
-  { name: "Projects", href: "#projects", icon: FolderGit2 },
-  { name: "Contact", href: "#contact", icon: Mail },
+// In page order: the active link is the last one scrolled past
+const NAV_ITEMS = [
+  { name: "Home", id: "hero" },
+  { name: "Services", id: "services" },
+  { name: "About", id: "about" },
+  { name: "Testimonials", id: "testimonials" },
+  { name: "Projects", id: "projects" },
+  { name: "Contact", id: "contact" },
 ];
+// On wide screens Contact is the button on the right
+const CENTRE_ITEMS = NAV_ITEMS.filter(({ id }) => id !== "contact");
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("hero");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [hoveredNav, setHoveredNav] = useState<string | null>(null);
+  const [active, setActive] = useState("hero");
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-
-      const sections = ["hero", "about", "projects", "contact"];
-      const scrollPosition = window.scrollY + 220;
-
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+      const line = window.innerHeight * 0.35;
+      const current = NAV_ITEMS.filter(({ id }) => {
+        const section = document.getElementById(id);
+        return section && section.getBoundingClientRect().top <= line;
+      }).pop();
+      setActive(current?.id ?? "hero");
     };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    setMobileMenuOpen(false);
-    const targetId = href.replace("#", "");
-    const targetElement = document.getElementById(targetId);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => wide.matches && setMenuOpen(false);
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [menuOpen]);
 
   return (
-    <>
-      <motion.header
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="fixed top-0 left-0 right-0 z-50 flex justify-center px-3 sm:px-6 pt-3.5 pb-2 pointer-events-none"
-      >
-        <nav
-          className={cn(
-            "pointer-events-auto w-full max-w-6xl transition-all duration-300 rounded-2xl px-3.5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between relative",
-            isScrolled
-              ? "bg-[#070b14]/85 backdrop-blur-2xl border border-white/15 shadow-[0_10px_35px_rgba(0,0,0,0.7),0_0_20px_var(--theme-glow)]"
-              : "bg-[#070b14]/50 backdrop-blur-xl border border-white/10 shadow-lg shadow-black/40"
-          )}
-        >
-          {/* Subtle Top Electric Glow Line on Navbar */}
-          <div className="absolute -top-[1px] left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-[var(--theme-primary)] to-transparent pointer-events-none opacity-80" />
+    // Clear over the top of the hero, solid once content passes under it
+    <header
+      className={cn(
+        "storm fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+        !scrolled && !menuOpen && "bg-transparent"
+      )}
+    >
+      <div aria-hidden="true" className="scroll-progress absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary" />
+      <nav aria-label="Main" className="flex h-18 items-center justify-between gap-4 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-10">
+        <a href="#hero" aria-label="Manikant Kumar, back to top" className="justify-self-start" onClick={() => setMenuOpen(false)}>
+          <BrandLogo />
+        </a>
 
-          {/* Left: Custom Animated Brand Logo */}
+        <div className="hidden items-center gap-1 lg:flex">
+          {CENTRE_ITEMS.map(({ name, id }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={active === id ? "true" : undefined}
+              className={cn(
+                "flex h-11 items-center border-b-2 px-3 text-[0.8125rem] font-extrabold uppercase tracking-[0.07em] transition-colors",
+                active === id ? "border-primary text-ink" : "border-transparent text-ink/75 hover:text-ink"
+              )}
+            >
+              {name}
+            </a>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2 justify-self-end">
           <a
-            href="#hero"
-            onClick={(e) => scrollToSection(e, "#hero")}
-            className="flex items-center gap-2 group cursor-pointer focus:outline-none"
+            href="#contact"
+            aria-current={active === "contact" ? "true" : undefined}
+            className="btn btn-primary bevel"
+            onClick={() => setMenuOpen(false)}
           >
-            <BrandLogo size="md" showText={true} />
+            Contact
           </a>
-
-          {/* Center: Desktop Navigation Links with Magnetic Active Pill */}
-          <div
-            className="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/10 rounded-full p-1.5 backdrop-blur-md relative shadow-inner"
-            onMouseLeave={() => setHoveredNav(null)}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            className="bevel grid h-11 w-11 place-items-center bg-ink text-bg lg:hidden"
           >
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.href.replace("#", "");
-              const isHovered = hoveredNav === item.name;
-              const Icon = item.icon;
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </nav>
 
-              return (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  onClick={(e) => scrollToSection(e, item.href)}
-                  onMouseEnter={() => setHoveredNav(item.name)}
-                  className={cn(
-                    "relative flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer select-none",
-                    isActive
-                      ? "text-white"
-                      : "text-slate-400 hover:text-white"
-                  )}
-                >
-                  {/* Magnetic Active Section Pill */}
-                  {isActive && (
-                    <motion.div
-                      layoutId="electricActivePill"
-                      className="absolute inset-0 rounded-full theme-btn border border-white/30"
-                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                    />
-                  )}
-
-                  {/* Hover Sheen when hovering a non-active item */}
-                  {!isActive && isHovered && (
-                    <motion.div
-                      layoutId="electricHoverPill"
-                      className="absolute inset-0 rounded-full bg-white/[0.06] border border-white/10"
-                      transition={{ type: "spring", stiffness: 450, damping: 35 }}
-                    />
-                  )}
-
-                  <span className="relative z-10 flex items-center gap-1.5">
-                    <Icon className={cn("w-3.5 h-3.5", isActive ? "text-white" : "text-slate-400 group-hover:text-white")} />
-                    {item.name}
-                  </span>
-                </a>
-              );
-            })}
-          </div>
-
-          {/* Right Action: Theme Switcher, Resume Download & "Hire Me" Button */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
-            {/* Live Theme Switcher */}
-            <ThemeSwitcher />
-
-            {/* Resume Button in Navbar */}
+      {menuOpen && (
+        <div id="mobile-menu" className="h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-bg px-4 py-6 sm:px-6 lg:hidden">
+          {NAV_ITEMS.map(({ name, id }) => (
             <a
-              href={PERSONAL_INFO.resumeDownloadUrl}
-              download="Manikant_Kumar.pdf"
-              className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-white/25 hover:text-white hover:shadow-md transition-all cursor-pointer"
+              key={id}
+              href={`#${id}`}
+              onClick={() => setMenuOpen(false)}
+              className={cn(
+                "block border-b border-line py-4 font-display text-4xl font-extrabold uppercase",
+                active === id ? "text-ink" : "text-muted"
+              )}
             >
-              <Download className="w-3.5 h-3.5 text-slate-300" />
-              <span>Resume</span>
+              {name}
             </a>
-
-            {/* Electric "Hire Me" Button with Shockwave Aura */}
-            <a
-              href="#contact"
-              onClick={(e) => scrollToSection(e, "#contact")}
-              className="relative group hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white electric-btn active:scale-95 cursor-pointer"
-            >
-              <Zap className="w-3.5 h-3.5 text-white fill-white group-hover:rotate-12 transition-transform" />
-              <span className="tracking-wide">Hire Me</span>
-              <ArrowRight className="w-3.5 h-3.5 text-white group-hover:translate-x-0.5 transition-transform" />
-            </a>
-
-            {/* Mobile Hamburger Toggle Button */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-xl text-slate-300 hover:text-white bg-white/5 border border-white/15 focus:outline-none focus:ring-2 focus:ring-white/20 cursor-pointer"
-              aria-label="Toggle Navigation Menu"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5 text-white" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-        </nav>
-      </motion.header>
-
-      {/* Mobile Drawer Menu with Dynamic Theme Glow */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-[#070b14]/95 backdrop-blur-2xl md:hidden flex flex-col justify-between pt-24 pb-8 px-6 border-b border-white/10"
-          >
-            {/* Ambient Background Electric Orb */}
-            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full blur-3xl pointer-events-none opacity-20" style={{ backgroundColor: "var(--theme-primary)" }} />
-
-            <motion.div
-              initial={{ y: -20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.1 }}
-              className="flex flex-col gap-3 relative z-10"
-            >
-              <div className="flex items-center justify-between px-3 pb-2 border-b border-white/10">
-                <BrandLogo size="sm" showText={true} />
-                <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest">
-                  Menu
-                </span>
-              </div>
-
-              {/* Theme Switcher in Mobile Drawer */}
-              <div className="px-3 py-2 flex items-center justify-between rounded-xl bg-white/[0.03] border border-white/10">
-                <span className="text-xs font-semibold text-slate-300">Theme Palette</span>
-                <ThemeSwitcher />
-              </div>
-
-              {NAV_ITEMS.map((item, idx) => {
-                const isActive = activeSection === item.href.replace("#", "");
-                const Icon = item.icon;
-                return (
-                  <motion.a
-                    key={item.name}
-                    href={item.href}
-                    onClick={(e) => scrollToSection(e, item.href)}
-                    initial={{ x: -20, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: 0.1 + idx * 0.05 }}
-                    className={cn(
-                      "flex items-center justify-between p-3.5 rounded-xl text-sm font-semibold border transition-all",
-                      isActive
-                        ? "theme-btn border-white/20 shadow-md"
-                        : "bg-white/[0.02] text-slate-300 border-white/[0.06] hover:bg-white/[0.06] hover:text-white"
-                    )}
-                  >
-                    <div className="flex items-center gap-3">
-                      <Icon className={cn("w-4 h-4", isActive ? "text-white" : "text-slate-400")} />
-                      <span>{item.name}</span>
-                    </div>
-                    <ArrowRight className="w-4 h-4 text-slate-500" />
-                  </motion.a>
-                );
-              })}
-            </motion.div>
-
-            <motion.div
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.3 }}
-              className="flex flex-col gap-3 pt-6 border-t border-white/10 relative z-10"
-            >
-              <a
-                href={PERSONAL_INFO.resumeDownloadUrl}
-                download="Manikant_Kumar.pdf"
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold text-slate-200 bg-white/[0.05] border border-white/10 hover:border-white/30 shadow-md active:scale-95 transition-all"
-              >
-                <Download className="w-4 h-4 text-slate-300" />
-                <span>Download Resume (PDF)</span>
-              </a>
-
-              <a
-                href="#contact"
-                onClick={(e) => scrollToSection(e, "#contact")}
-                className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl text-sm font-bold text-white electric-btn"
-              >
-                <Zap className="w-4 h-4 text-white fill-white" />
-                <span>Hire Me / Contact</span>
-              </a>
-
-              <div className="flex items-center justify-center gap-4 pt-2">
-                <a
-                  href={PERSONAL_INFO.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs text-slate-400 hover:text-white flex items-center gap-1"
-                >
-                  GitHub <ExternalLink className="w-3 h-3" />
-                </a>
-                <span className="text-slate-700">•</span>
-                <a
-                  href={PERSONAL_INFO.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs text-slate-400 hover:text-white flex items-center gap-1"
-                >
-                  LinkedIn <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+          ))}
+        </div>
+      )}
+    </header>
   );
 }

@@ -1,47 +1,37 @@
-# ⚡ Manikant Kumar — High-Voltage Developer Portfolio
+# Manikant Kumar – Developer Portfolio
 
-> **Ultra-Modern, 60 FPS "Thor / Electric Thunder" Portfolio built with Next.js 14+ (App Router), Tailwind CSS, Framer Motion, and TypeScript.**
+Portfolio site built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Framer Motion and three.js.
+Live at [manikantportfolio-drab.vercel.app](https://manikantportfolio-drab.vercel.app/).
 
-[![Next.js](https://img.shields.io/badge/Next.js-14+-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-13-black?style=for-the-badge&logo=framer&logoColor=blue)](https://www.framer.com/motion/)
+## Updating content
 
----
-
-## 🌟 Live Demo & Portfolio Links
-
-- 🌐 **Live Website:** [portfoliomanikant.netlify.app](https://portfoliomanikant.netlify.app/)
-- 💼 **LinkedIn:** [linkedin.com/in/manikant-kumar-900158211](https://www.linkedin.com/in/manikant-kumar-900158211/)
-- 🐙 **GitHub:** [github.com/VEDANTraj9](https://github.com/VEDANTraj9)
-- 💬 **WhatsApp Direct:** [+91 9905959438](https://wa.me/919905959438)
-
----
-
-## ⚡ High-Voltage Features
-
-- 🌩️ **60 FPS Atmospheric Electric Canvas:** Lightweight HTML5 Canvas engine rendering procedural branching lightning arcs, electric sparks, and ambient charged plasma particles with `requestAnimationFrame`.
-- ⚡ **Custom Animated Developer Logo (`BrandLogo`):** Futuristic geometric badge featuring an electric thunderbolt (`⚡`) and code tag monogram (`</>`) with rotating dual-color aura.
-- 🎴 **3D Tilt Project Cards:** Interactive 3D perspective mouse physics on hover with dynamic spring damping and flowing neon borders (`border-beam`).
-- 🧭 **Floating Glass Magnetic Navbar:** High-tech glassmorphism navbar with magnetic spring active pills and an electric-glowing "Hire Me" button.
-- 📱 **Instant WhatsApp Contact Form:** Client-side inquiry formatter that automatically opens prefilled WhatsApp chat with recruiter/client details.
-- 🎯 **100% Mobile & Retina Ready:** DPI-aware canvas scaling, fluid responsive grid, zero layout shifts, and dark mode design.
-
----
-
-## 🛠️ Tech Stack & Architecture
-
-| Layer | Technology |
+| What | Where |
 | :--- | :--- |
-| **Framework** | Next.js 14+ (App Router, Turbopack, Edge-Ready) |
-| **Frontend Core** | React 19, TypeScript 5 |
-| **Styling** | Tailwind CSS v4, Glassmorphism, Neon Gradient Tokens |
-| **Animations** | Framer Motion, HTML5 Canvas 2D VFX |
-| **Icons** | Lucide React + Custom SVG Monograms |
-| **Deployment** | Vercel / Netlify / GitHub |
+| Name, contact, experience, skills, projects | `src/data/portfolioData.ts` |
+| Resume | `public/Manikant_Kumar_CV.pdf` (same name is used in `src/app/api/resume/route.ts` and `next.config.ts`) |
+| Logo | MK mark in `src/components/BrandLogo.tsx` (navbar, footer); same drawing in `src/app/icon.svg`, `favicon.ico`, `apple-icon.tsx` |
+| Photos | `public/photos/` (listed in `PHOTOS` in `portfolioData.ts`); hero: `hero-person.webp` (`profile1.png` without its backdrop), with `hero-person-lines.webp` (a line drawing of it) inside the mouse lens; link previews: `public/profile1.png` |
+| Colours | `src/app/globals.css` (paper, ink and orange; `.storm` is the dark opening, `.sand` the deeper paper, `.plate` the forged frame, `.rise` the scroll-in effect) |
 
----
+A project without `liveUrl` hides its demo button. One without `image` shows a lightning bolt cover.
+Links to the old file names (`/resume.pdf`, `/Manikant_Kumar.pdf`, `/profile.png`) are redirected in `next.config.ts`.
+
+## Structure
+
+- `src/components/hero`: full-screen portrait that closes into the rune shield on scroll (`useHeroScene.ts` holds the motion), then the key numbers
+- `src/components/about`: profile, skills, experience
+- `src/components/results`: pinned section where photos fly past the text (`RESULTS` in `portfolioData.ts`; real client quotes fit the same shape)
+- `src/components/projects`: the moving card row and the detail popup
+- `src/components/contact`: contact details and the WhatsApp form
+- `src/components/PhotoWall.tsx`: personal photos with captions
+- `src/components/ServicesSection.tsx`: the "What I can build for you" cards (`SERVICES` in `portfolioData.ts`)
+- `src/components/WhatsAppButton.tsx`: corner chat button between the hero and the contact section
+- `src/components/StackPanel.tsx`: makes each section slide up over the one before it; holds the `#about`, `#projects`, `#contact` link targets
+- `src/components/about/SkillIcon.tsx` and `src/data/brandIcons.ts`: icon for each skill (a new skill without one gets a code icon)
+- `src/components/footer`: the cycling card (`RideCard`, `Cyclist`); the boards are the `BUILDINGS` list
+- `src/lib/runes.ts`: rune and bolt shapes used by the shield and the cards
+
+Animations stop when the visitor's system asks for reduced motion.
 
 ## 🚀 Getting Started Locally
 

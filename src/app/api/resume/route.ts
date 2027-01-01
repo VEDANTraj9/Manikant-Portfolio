@@ -1,40 +1,21 @@
-import { NextResponse } from "next/server";
-import fs from "fs";
+import { readFile } from "fs/promises";
 import path from "path";
+import { NextResponse } from "next/server";
+
+const FILE_NAME = "Manikant_Kumar_CV.pdf";
 
 export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const shouldDownload = searchParams.get("download") === "1";
-
-  // Try Manikant_Kumar.pdf first, fallback to resume.pdf
-  const primaryPath = path.join(process.cwd(), "public", "Manikant_Kumar.pdf");
-  const fallbackPath = path.join(process.cwd(), "public", "resume.pdf");
-
-  let targetPath = primaryPath;
-  if (!fs.existsSync(targetPath)) {
-    targetPath = fallbackPath;
-  }
-
-  if (!fs.existsSync(targetPath)) {
-    return new NextResponse("Resume file not found on server", { status: 404 });
-  }
-
+  const download = new URL(request.url).searchParams.get("download") === "1";
   try {
-    const fileBuffer = fs.readFileSync(targetPath);
-    const disposition = shouldDownload
-      ? 'attachment; filename="Manikant_Kumar.pdf"'
-      : 'inline; filename="Manikant_Kumar.pdf"';
-
-    return new NextResponse(fileBuffer, {
-      status: 200,
+    const file = await readFile(path.join(process.cwd(), "public", FILE_NAME));
+    return new NextResponse(new Uint8Array(file), {
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": disposition,
-        "Cache-Control": "public, max-age=86400, must-revalidate",
-        "Content-Length": fileBuffer.length.toString(),
+        "Content-Disposition": `${download ? "attachment" : "inline"}; filename="${FILE_NAME}"`,
+        "Cache-Control": "public, max-age=3600, must-revalidate",
       },
     });
-  } catch (err) {
-    return new NextResponse("Internal error reading resume", { status: 500 });
+  } catch {
+    return new NextResponse("Resume not found", { status: 404 });
   }
 }

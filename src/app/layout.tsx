@@ -1,16 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Fraunces } from "next/font/google";
+import { PERSONAL_INFO } from "@/data/portfolioData";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Same pair as the reference design: a heavy narrow grotesque and a light serif.
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
+  axes: ["opsz", "wdth"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
+  axes: ["opsz"],
   display: "swap",
 });
 
@@ -72,35 +76,25 @@ export const metadata: Metadata = {
     siteName: "Manikant Kumar Portfolio",
     images: [
       {
-        url: "/profile.png",
-        width: 800,
-        height: 800,
+        url: PERSONAL_INFO.profileImage,
+        width: 1254,
+        height: 1254,
         alt: "Manikant Kumar - Full Stack Engineer",
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Manikant Kumar | Full Stack Engineer & Real-Time Architect",
     description:
       "Full Stack Engineer at Appspine Technologies. Building high-concurrency web systems with React, Next.js, Node.js, Spring Boot & Socket.IO.",
     creator: "@VEDANTraj9",
-    images: ["/profile.png"],
-  },
-  icons: {
-    icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/favicon.svg", type: "image/svg+xml" },
-    ],
-    shortcut: ["/icon.svg"],
-    apple: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-    ],
+    images: [PERSONAL_INFO.profileImage],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070b14",
+  themeColor: "#16141b",
   width: "device-width",
   initialScale: 1,
 };
@@ -119,17 +113,17 @@ const jsonLd = {
       },
       alumniOf: {
         "@type": "CollegeOrUniversity",
-        name: "Technocrats Institute of Technology, Bhopal",
+        name: "KK University",
       },
       url: "https://manikantportfolio-drab.vercel.app/",
-      image: "https://manikantportfolio-drab.vercel.app/profile.png",
+      image: "https://manikantportfolio-drab.vercel.app/profile1.png",
       sameAs: [
         "https://github.com/VEDANTraj9",
-        "https://www.linkedin.com/in/manikant-kumar",
+        PERSONAL_INFO.linkedinUrl,
       ],
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Noida sector-4",
+        addressLocality: "Noida",
         addressRegion: "Uttar Pradesh",
         addressCountry: "India",
       },
@@ -173,20 +167,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} scroll-smooth dark`}
+      data-scroll-behavior="smooth"
+      className={`${bricolage.variable} ${fraunces.variable}`}
     >
       <head>
-        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-        <link rel="shortcut icon" href="/icon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/icon.svg" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-[#070b14] text-[#f3f4f6] min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-white">
-        {children}
-      </body>
+      <body className="min-h-screen font-sans antialiased">{children}</body>
     </html>
   );
 }

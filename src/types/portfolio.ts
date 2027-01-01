@@ -2,26 +2,21 @@ export interface Project {
   id: string;
   title: string;
   description: string;
-  longDescription?: string;
+  /** Points shown when the card is opened. */
+  details: string[];
   techStack: string[];
   githubUrl: string;
-  liveUrl: string;
-  image: string;
-  category: "Full Stack" | "Frontend & UI" | "AI & Cloud" | "Mobile / Cross-Platform";
-  featured?: boolean;
+  /** Leave out when there is no public demo; the button is hidden. */
+  liveUrl?: string;
+  /** Leave out to show a lettered cover instead. */
+  image?: string;
+  category: "Full Stack" | "Frontend & UI" | "AI & Cloud";
   metrics?: string;
 }
 
 export interface SkillCategory {
   title: string;
-  iconName: string;
-  description: string;
-  skills: {
-    name: string;
-    level: number; // 1-100
-    icon?: string;
-    highlight?: boolean;
-  }[];
+  skills: string[];
 }
 
 export interface ExperienceItem {
@@ -29,9 +24,10 @@ export interface ExperienceItem {
   role: string;
   company: string;
   period: string;
+  note?: string;
   location: string;
-  type: "Work" | "Education" | "Milestone";
-  description: string;
+  type: "Work" | "Education";
+  current?: boolean;
   achievements: string[];
   technologies: string[];
 }
@@ -40,7 +36,6 @@ export interface StatItem {
   label: string;
   value: string;
   subtext: string;
-  icon: string;
 }
 
 export interface SocialLink {
